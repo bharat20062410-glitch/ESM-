@@ -1,0 +1,2938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVerse - Environmental Awareness Portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d4aa;
+            --primary-dark: #00a88a;
+            --secondary: #4ade80;
+            --accent: #22d3ee;
+            --dark: #0a1628;
+            --dark-light: #1a2744;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --gradient-1: linear-gradient(135deg, #00d4aa 0%, #22d3ee 50%, #4ade80 100%);
+            --gradient-2: linear-gradient(135deg, #0a1628 0%, #1a2744 100%);
+            --glass: rgba(26, 39, 68, 0.7);
+            --glass-border: rgba(0, 212, 170, 0.2);
+        }
+
+        [data-theme="light"] {
+            --dark: #f0fdf4;
+            --dark-light: #dcfce7;
+            --text: #1a2744;
+            --text-muted: #475569;
+            --glass: rgba(220, 252, 231, 0.8);
+            --glass-border: rgba(0, 168, 138, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: all 0.5s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: floatLeaf 20s infinite linear;
+        }
+
+        @keyframes floatLeaf {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            width: 50px;
+            height: 26px;
+            background: var(--dark-light);
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle::before {
+            content: '🌙';
+            position: absolute;
+            left: 3px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] .theme-toggle::before {
+            content: '☀️';
+            left: calc(100% - 21px);
+        }
+
+        .eco-points {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border: 1px solid var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .eco-points:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.3);
+        }
+
+        .eco-points i {
+            color: var(--warning);
+        }
+
+        .eco-points span {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 2rem;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-badge i {
+            color: var(--primary);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 212, 170, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* Earth 3D Animation */
+        .earth-container {
+            position: absolute;
+            right: -10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 600px;
+            opacity: 0.3;
+        }
+
+        .earth {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a5f4a 0%, #2d8659 25%, #4ade80 50%, #22d3ee 75%, #0ea5e9 100%);
+            animation: rotate 20s linear infinite;
+            box-shadow: 
+                inset -30px -30px 60px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(0, 212, 170, 0.3);
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Stats Section */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Sections Common */
+        section {
+            padding: 100px 2rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Carbon Calculator */
+        .calculator-section {
+            background: var(--gradient-2);
+        }
+
+        .calculator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .calculator-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .calculator-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .calculator-card h3 i {
+            color: var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .input-group label i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--dark);
+            border: 2px solid var(--glass-border);
+            border-radius: 15px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.2);
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--dark-light);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .range-value {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .result-display {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .carbon-gauge {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .gauge-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--primary) 0deg,
+                var(--secondary) 90deg,
+                var(--warning) 180deg,
+                var(--danger) 270deg,
+                var(--dark-light) 270deg
+            );
+            position: relative;
+        }
+
+        .gauge-circle::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            background: var(--dark);
+            border-radius: 50%;
+        }
+
+        .gauge-value {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gauge-value .number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gauge-value .unit {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .result-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--dark);
+            border-radius: 15px;
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item .value {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .info-item .label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Challenges Section */
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .challenge-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(0, 212, 170, 0.2);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .challenge-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 212, 170, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .challenge-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-easy {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--secondary);
+        }
+
+        .badge-medium {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--warning);
+        }
+
+        .badge-hard {
+            background: rgba(248, 113, 113, 0.2);
+            color: var(--danger);
+        }
+
+        .challenge-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .challenge-progress {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--dark);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .challenge-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .challenge-points {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .challenge-action {
+            padding: 0.6rem 1.2rem;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .challenge-action:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 212, 170, 0.4);
+        }
+
+        .challenge-action.completed {
+            background: var(--secondary);
+        }
+
+        /* Leaderboard removed */
+
+        /* Pledges Section */
+        .pledges-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .pledge-card {
+            background: var(--glass);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pledge-card.selected {
+            border-color: var(--primary);
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        .pledge-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pledge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pledge-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pledge-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .pledge-check {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .pledge-card.selected .pledge-check {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .pledge-impact {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .impact-title {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .impact-title i {
+            color: var(--primary);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .impact-item {
+            padding: 1.5rem;
+            background: var(--dark);
+            border-radius: 20px;
+        }
+
+        .impact-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .impact-item .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .impact-item .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Events Section */
+        .events-section {
+            background: var(--gradient-2);
+        }
+
+        .events-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .events-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient-1);
+            transform: translateX(-50%);
+        }
+
+        .event-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .event-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .event-content {
+            width: 45%;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .event-content:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .event-date {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--primary);
+            color: var(--dark);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .event-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .event-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .event-meta i {
+            color: var(--primary);
+        }
+
+        .event-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--dark);
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .resource-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .resource-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .resource-content {
+            padding: 1.5rem;
+        }
+
+        .resource-category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 212, 170, 0.1);
+            color: var(--primary);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .resource-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            gap: 1rem;
+        }
+
+        /* Eco Tips Carousel */
+        .tips-section {
+            padding: 60px 2rem;
+            background: rgba(0, 212, 170, 0.05);
+            overflow: hidden;
+        }
+
+        .tips-track {
+            display: flex;
+            gap: 2rem;
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .tip-card {
+            min-width: 300px;
+            padding: 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        .tip-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Eco Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0, 212, 170, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            width: 380px;
+            height: 500px;
+            background: var(--dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            overflow: hidden;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .chatbot-container.active {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-header {
+            padding: 1.5rem;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chatbot-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chatbot-info h4 {
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .chatbot-info span {
+            color: var(--dark-light);
+            font-size: 0.85rem;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .message.bot {
+            background: var(--dark-light);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: var(--dark);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: var(--dark-light);
+            border: none;
+            border-radius: 25px;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+        }
+
+        .chatbot-input button {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border: none;
+            border-radius: 50%;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            padding: 60px 2rem 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            border-color: var(--primary);
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Notification Toast */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            padding: 1rem 1.5rem;
+            background: var(--dark-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.success {
+            border-color: var(--secondary);
+        }
+
+        .toast.success i {
+            color: var(--secondary);
+        }
+
+        .toast.info {
+            border-color: var(--primary);
+        }
+
+        .toast.info i {
+            color: var(--primary);
+        }
+
+        .toast.warning {
+            border-color: var(--warning);
+        }
+
+        .toast.warning i {
+            color: var(--warning);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* Achievement Popup */
+        .achievement-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--dark);
+            border: 2px solid var(--warning);
+            border-radius: 25px;
+            padding: 3rem;
+            text-align: center;
+            z-index: 10001;
+            display: none;
+            animation: bounceIn 0.5s ease;
+        }
+
+        .achievement-popup.active {
+            display: block;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .achievement-icon {
+            font-size: 5rem;
+            color: var(--warning);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.5); }
+        }
+
+        .achievement-popup h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .achievement-popup p {
+            color: var(--text-muted);
+        }
+
+        .points-earned {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--warning);
+            margin-top: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .earth-container {
+                display: none;
+            }
+
+            .events-timeline::before {
+                left: 20px;
+            }
+
+            .event-item,
+            .event-item:nth-child(odd) {
+                flex-direction: row;
+            }
+
+            .event-content {
+                width: calc(100% - 60px);
+                margin-left: 40px;
+            }
+
+            .event-dot {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .chatbot-container {
+                width: calc(100% - 2rem);
+                right: 1rem;
+                left: 1rem;
+            }
+
+            .user-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-logo {
+            font-size: 3rem;
+            color: var(--primary);
+            animation: pulse 1s infinite;
+            margin-bottom: 2rem;
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 4px;
+            background: var(--dark-light);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: var(--gradient-1);
+            animation: loading 2s ease-in-out;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <i class="fas fa-leaf"></i>
+        </div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <i class="fas fa-seedling"></i>
+            <span>EcoVerse</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#calculator">Calculator</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#pledges">Pledges</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#resources">Resources</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <div class="theme-toggle" id="themeToggle" title="Toggle Theme"></div>
+            <div class="eco-points" id="ecoPointsDisplay">
+                <i class="fas fa-coins"></i>
+                <span id="pointsValue">0</span>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="earth-container">
+            <div class="earth"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-globe-americas"></i>
+                <span>Join 10,000+ Green Champions</span>
+            </div>
+            
+            <h1>Be the Change for a <span>Greener Tomorrow</span></h1>
+            
+            <p>Track your carbon footprint, complete eco-challenges, and join a community of environmentally conscious students making a real difference.</p>
+            
+            <div class="hero-buttons">
+                <a href="#calculator" class="btn btn-primary">
+                    <i class="fas fa-calculator"></i>
+                    Calculate Footprint
+                </a>
+                <a href="#challenges" class="btn btn-outline">
+                    <i class="fas fa-trophy"></i>
+                    Start Challenges
+                </a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="treesPlanted">12,458</div>
+                    <div class="stat-label">Trees Pledged</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="co2Saved">45.2K</div>
+                    <div class="stat-label">Kg CO₂ Saved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="activeUsers">8,932</div>
+                    <div class="stat-label">Active Students</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carbon Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-calculator"></i>
+                Carbon Calculator
+            </div>
+            <h2>Calculate Your <span>Carbon Footprint</span></h2>
+            <p>Understand your environmental impact and discover ways to reduce it</p>
+        </div>
+
+        <div class="calculator-container">
+            <div class="calculator-card fade-in">
+                <h3><i class="fas fa-sliders-h"></i> Your Lifestyle</h3>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-car"></i> Daily Commute Distance (km)</label>
+                    <div class="input-wrapper">
+                        <input type="range" class="range-slider" id="commuteDistance" min="0" max="100" value="10">
+                        <div class="range-value"><span id="commuteValue">10</span> km</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-car-side"></i> Transport Mode</label>
+                    <div class="input-wrapper">
+                        <select id="transportMode">
+                            <option value="car">🚗 Car (Petrol/Diesel)</option>
+                            <option value="electric">🔌 Electric Vehicle</option>
+                            <option value="bus">🚌 Public Bus</option>
+                            <option value="train">🚆 Train/Metro</option>
+                            <option value="bike">🚲 Bicycle</option>
+                            <option value="walk">🚶 Walking</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-bolt"></i> Monthly Electricity (kWh)</label>
+                    <div class="input-wrapper">
+                        <input type="range" class="range-slider" id="electricity" min="0" max="500" value="150">
+                        <div class="range-value"><span id="electricityValue">150</span> kWh</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-drumstick-bite"></i> Diet Type</label>
+                    <div class="input-wrapper">
+                        <select id="dietType">
+                            <option value="meat">🥩 Regular Meat Eater</option>
+                            <option value="lowmeat">🍗 Low Meat</option>
+                            <option value="vegetarian">🥗 Vegetarian</option>
+                            <option value="vegan">🌱 Vegan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-plane"></i> Flights per Year</label>
+                    <div class="input-wrapper">
+                        <input type="range" class="range-slider" id="flights" min="0" max="20" value="2">
+                        <div class="range-value"><span id="flightsValue">2</span> flights</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="calculateCarbon()">
+                    <i class="fas fa-sync-alt"></i>
+                    Calculate Now
+                </button>
+            </div>
+
+            <div class="calculator-card fade-in">
+                <h3><i class="fas fa-chart-pie"></i> Your Results</h3>
+                
+                <div class="result-display">
+                    <div class="carbon-gauge">
+                        <div class="gauge-circle" id="gaugeCircle"></div>
+                        <div class="gauge-value">
+                            <span class="number" id="carbonResult">0.0</span>
+                            <span class="unit">tonnes CO₂/year</span>
+                        </div>
+                    </div>
+
+                    <div class="result-info">
+                        <div class="info-item">
+                            <i class="fas fa-tree"></i>
+                            <div class="value" id="treesNeeded">0</div>
+                            <div class="label">Trees Needed</div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-globe"></i>
+                            <div class="value" id="earthsNeeded">0</div>
+                            <div class="label">Earths Needed</div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-medal"></i>
+                            <div class="value" id="ranking">-</div>
+                            <div class="label">Your Rank</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges Section -->
+    <section id="challenges">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-trophy"></i>
+                Eco Challenges
+            </div>
+            <h2>Complete <span>Daily Challenges</span></h2>
+            <p>Earn points, unlock badges, and compete with fellow students</p>
+        </div>
+
+        <div class="challenges-grid">
+            <div class="challenge-card fade-in" data-challenge="plastic-free">
+                <div class="challenge-header">
+                    <div class="challenge-icon">🥤</div>
+                    <span class="challenge-badge badge-easy">Easy</span>
+                </div>
+                <h3>Plastic-Free Day</h3>
+                <p>Avoid single-use plastics for an entire day. Bring your own bottle and bags!</p>
+                <div class="challenge-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>0% Complete</span>
+                        <span>24 hours</span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="challenge-points">
+                        <i class="fas fa-coins"></i>
+                        <span>50 Points</span>
+                    </div>
+                    <button class="challenge-action" onclick="startChallenge('plastic-free')">Start</button>
+                </div>
+            </div>
+
+            <div class="challenge-card fade-in" data-challenge="green-commute">
+                <div class="challenge-header">
+                    <div class="challenge-icon">🚲</div>
+                    <span class="challenge-badge badge-medium">Medium</span>
+                </div>
+                <h3>Green Commute Week</h3>
+                <p>Use sustainable transport (walking, cycling, public transit) for a week.</p>
+                <div class="challenge-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>40% Complete</span>
+                        <span>4 days left</span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="challenge-points">
+                        <i class="fas fa-coins"></i>
+                        <span>200 Points</span>
+                    </div>
+                    <button class="challenge-action" onclick="startChallenge('green-commute')">Continue</button>
+                </div>
+            </div>
+
+            <div class="challenge-card fade-in" data-challenge="meatless">
+                <div class="challenge-header">
+                    <div class="challenge-icon">🥗</div>
+                    <span class="challenge-badge badge-medium">Medium</span>
+                </div>
+                <h3>Meatless Monday Challenge</h3>
+                <p>Go vegetarian every Monday for a month. Explore delicious plant-based meals!</p>
+                <div class="challenge-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>75% Complete</span>
+                        <span>1 week left</span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="challenge-points">
+                        <i class="fas fa-coins"></i>
+                        <span>150 Points</span>
+                    </div>
+                    <button class="challenge-action" onclick="startChallenge('meatless')">Continue</button>
+                </div>
+            </div>
+
+            <div class="challenge-card fade-in" data-challenge="zero-waste">
+                <div class="challenge-header">
+                    <div class="challenge-icon">♻️</div>
+                    <span class="challenge-badge badge-hard">Hard</span>
+                </div>
+                <h3>Zero Waste Week</h3>
+                <p>Produce zero non-recyclable waste for a week. Compost, recycle, refuse!</p>
+                <div class="challenge-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>0% Complete</span>
+                        <span>7 days</span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="challenge-points">
+                        <i class="fas fa-coins"></i>
+                        <span>500 Points</span>
+                    </div>
+                    <button class="challenge-action" onclick="startChallenge('zero-waste')">Start</button>
+                </div>
+            </div>
+
+            <div class="challenge-card fade-in" data-challenge="tree-plant">
+                <div class="challenge-header">
+                    <div class="challenge-icon">🌳</div>
+                    <span class="challenge-badge badge-easy">Easy</span>
+                </div>
+                <h3>Plant a Tree</h3>
+                <p>Plant a tree on campus or in your community. Document your green journey!</p>
+                <div class="challenge-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>100% Complete</span>
+                        <span>Completed!</span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="challenge-points">
+                        <i class="fas fa-coins"></i>
+                        <span>100 Points</span>
+                    </div>
+                    <button class="challenge-action completed">
+                        <i class="fas fa-check"></i> Done
+                    </button>
+                </div>
+            </div>
+
+            <div class="challenge-card fade-in" data-challenge="energy-save">
+                <div class="challenge-header">
+                    <div class="challenge-icon">💡</div>
+                    <span class="challenge-badge badge-easy">Easy</span>
+                </div>
+                <h3>Energy Saver</h3>
+                <p>Reduce your electricity usage by 20% this month. Turn off, unplug, save!</p>
+                <div class="challenge-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 55%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>55% Complete</span>
+                        <span>12 days left</span>
+                    </div>
+                </div>
+                <div class="challenge-footer">
+                    <div class="challenge-points">
+                        <i class="fas fa-coins"></i>
+                        <span>75 Points</span>
+                    </div>
+                    <button class="challenge-action" onclick="startChallenge('energy-save')">Continue</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard removed -->
+
+    <!-- Pledges Section -->
+    <section id="pledges">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-hand-holding-heart"></i>
+                Green Pledges
+            </div>
+            <h2>Make Your <span>Commitment</span></h2>
+            <p>Select your pledges and see the collective impact of our community</p>
+        </div>
+
+        <div class="pledges-container">
+            <div class="pledge-grid">
+                <div class="pledge-card fade-in" onclick="togglePledge(this)">
+                    <div class="pledge-check"><i class="fas fa-check"></i></div>
+                    <div class="pledge-icon">🚰</div>
+                    <h4>Reusable Water Bottle</h4>
+                    <p>I pledge to carry a reusable water bottle everywhere</p>
+                </div>
+
+                <div class="pledge-card fade-in" onclick="togglePledge(this)">
+                    <div class="pledge-check"><i class="fas fa-check"></i></div>
+                    <div class="pledge-icon">🛍️</div>
+                    <h4>Say No to Plastic Bags</h4>
+                    <p>I pledge to use cloth bags for all my shopping</p>
+                </div>
+
+                <div class="pledge-card fade-in" onclick="togglePledge(this)">
+                    <div class="pledge-check"><i class="fas fa-check"></i></div>
+                    <div class="pledge-icon">🚶</div>
+                    <h4>Walk More, Drive Less</h4>
+                    <p>I pledge to walk for distances under 2 km</p>
+                </div>
+
+                <div class="pledge-card fade-in" onclick="togglePledge(this)">
+                    <div class="pledge-check"><i class="fas fa-check"></i></div>
+                    <div class="pledge-icon">💡</div>
+                    <h4>Switch Off Lights</h4>
+                    <p>I pledge to turn off lights when leaving a room</p>
+                </div>
+
+                <div class="pledge-card fade-in" onclick="togglePledge(this)">
+                    <div class="pledge-check"><i class="fas fa-check"></i></div>
+                    <div class="pledge-icon">🌱</div>
+                    <h4>Eat Local & Seasonal</h4>
+                    <p>I pledge to prioritize local and seasonal foods</p>
+                </div>
+
+                <div class="pledge-card fade-in" onclick="togglePledge(this)">
+                    <div class="pledge-check"><i class="fas fa-check"></i></div>
+                    <div class="pledge-icon">♻️</div>
+                    <h4>Recycle Everything</h4>
+                    <p>I pledge to properly sort and recycle all waste</p>
+                </div>
+
+                <div class="pledge-card fade-in" onclick="togglePledge(this)">
+                    <div class="pledge-check"><i class="fas fa-check"></i></div>
+                    <div class="pledge-icon">🌳</div>
+                    <h4>Plant Trees</h4>
+                    <p>I pledge to plant at least 5 trees this year</p>
+                </div>
+
+                <div class="pledge-card fade-in" onclick="togglePledge(this)">
+                    <div class="pledge-check"><i class="fas fa-check"></i></div>
+                    <div class="pledge-icon">📱</div>
+                    <h4>Reduce E-Waste</h4>
+                    <p>I pledge to recycle electronics responsibly</p>
+                </div>
+            </div>
+
+            <div class="pledge-impact fade-in">
+                <div class="impact-title">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Community Impact</span>
+                </div>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <i class="fas fa-tree"></i>
+                        <div class="value">12,458</div>
+                        <div class="label">Trees Pledged</div>
+                    </div>
+                    <div class="impact-item">
+                        <i class="fas fa-ban"></i>
+                        <div class="value">45,200</div>
+                        <div class="label">Plastic Bags Avoided</div>
+                    </div>
+                    <div class="impact-item">
+                        <i class="fas fa-walking"></i>
+                        <div class="value">89,300</div>
+                        <div class="label">KM Walked</div>
+                    </div>
+                    <div class="impact-item">
+                        <i class="fas fa-recycle"></i>
+                        <div class="value">3.2 T</div>
+                        <div class="label">Waste Recycled</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section - UPDATED FOR 2026 -->
+    <section class="events-section" id="events">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-calendar-alt"></i>
+                Campus Events
+            </div>
+            <h2>Upcoming <span>Eco Events 2026</span></h2>
+            <p>Join us in making a difference on campus and beyond</p>
+        </div>
+
+        <div class="events-timeline">
+            <div class="event-item fade-in">
+                <div class="event-content">
+                    <span class="event-date">February 2, 2026</span>
+                    <h3>World Wetlands Day Awareness</h3>
+                    <p>Explore the importance of wetlands through interactive exhibits, nature walks, and expert talks on conservation.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Environmental Center</span>
+                        <span><i class="fas fa-clock"></i> 10:00 AM</span>
+                        <span><i class="fas fa-users"></i> 120 Registered</span>
+                    </div>
+                </div>
+                <div class="event-dot"></div>
+            </div>
+
+            <div class="event-item fade-in">
+                <div class="event-content">
+                    <span class="event-date">March 22, 2026</span>
+                    <h3>World Water Day Summit</h3>
+                    <p>Student-led summit on water conservation featuring workshops, panel discussions, and sustainable water tech demos.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Science Building</span>
+                        <span><i class="fas fa-clock"></i> 9:00 AM</span>
+                        <span><i class="fas fa-users"></i> 200 Registered</span>
+                    </div>
+                </div>
+                <div class="event-dot"></div>
+            </div>
+
+            <div class="event-item fade-in">
+                <div class="event-content">
+                    <span class="event-date">April 22, 2026</span>
+                    <h3>Earth Day Festival 2026</h3>
+                    <p>The biggest eco-event of the year! Full day of sustainability fair, guest speakers, eco-art exhibition, and green marketplace.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Campus Grounds</span>
+                        <span><i class="fas fa-clock"></i> 8:00 AM - 8:00 PM</span>
+                        <span><i class="fas fa-users"></i> 800+ Expected</span>
+                    </div>
+                </div>
+                <div class="event-dot"></div>
+            </div>
+
+            <div class="event-item fade-in">
+                <div class="event-content">
+                    <span class="event-date">June 5, 2026</span>
+                    <h3>World Environment Day Action</h3>
+                    <p>Campus-wide cleanup, tree planting marathon, and launch of our 2026 sustainability pledge campaign.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Main Quad</span>
+                        <span><i class="fas fa-clock"></i> 7:00 AM</span>
+                        <span><i class="fas fa-users"></i> 500 Expected</span>
+                    </div>
+                </div>
+                <div class="event-dot"></div>
+            </div>
+
+            <div class="event-item fade-in">
+                <div class="event-content">
+                    <span class="event-date">September 16, 2026</span>
+                    <h3>International Ozone Day Seminar</h3>
+                    <p>Learn about ozone layer protection and climate action through expert presentations and student research showcases.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Lecture Hall A</span>
+                        <span><i class="fas fa-clock"></i> 2:00 PM</span>
+                        <span><i class="fas fa-users"></i> 150 Expected</span>
+                    </div>
+                </div>
+                <div class="event-dot"></div>
+            </div>
+
+            <div class="event-item fade-in">
+                <div class="event-content">
+                    <span class="event-date">November 6, 2026</span>
+                    <h3>Zero Waste Week Challenge</h3>
+                    <p>Week-long campus challenge to minimize waste. Includes workshops, competitions, and sustainable living tips.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> All Campus</span>
+                        <span><i class="fas fa-clock"></i> All Week</span>
+                        <span><i class="fas fa-users"></i> 1000+ Participants</span>
+                    </div>
+                </div>
+                <div class="event-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fas fa-book-open"></i>
+                Resources
+            </div>
+            <h2>Learn & <span>Grow</span></h2>
+            <p>Educational resources to deepen your environmental knowledge</p>
+        </div>
+
+        <div class="resources-grid">
+            <div class="resource-card fade-in">
+                <div class="resource-image">📚</div>
+                <div class="resource-content">
+                    <span class="resource-category">Guide</span>
+                    <h3>Zero Waste Student Guide</h3>
+                    <p>Comprehensive guide to reducing waste in dorms, classes, and daily campus life.</p>
+                    <a href="#" class="resource-link">
+                        Read Guide <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="resource-card fade-in">
+                <div class="resource-image">🎬</div>
+                <div class="resource-content">
+                    <span class="resource-category">Video Series</span>
+                    <h3>Climate Science 101</h3>
+                    <p>Easy-to-understand video series explaining climate change and its impacts.</p>
+                    <a href="#" class="resource-link">
+                        Watch Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="resource-card fade-in">
+                <div class="resource-image">🎧</div>
+                <div class="resource-content">
+                    <span class="resource-category">Podcast</span>
+                    <h3>Green Campus Talks</h3>
+                    <p>Weekly podcast featuring sustainability experts and student eco-champions.</p>
+                    <a href="#" class="resource-link">
+                        Listen <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="resource-card fade-in">
+                <div class="resource-image">📊</div>
+                <div class="resource-content">
+                    <span class="resource-category">Report</span>
+                    <h3>Campus Sustainability Report</h3>
+                    <p>Annual report on our university's environmental progress and goals.</p>
+                    <a href="#" class="resource-link">
+                        Download PDF <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eco Tips Carousel -->
+    <section class="tips-section">
+        <div class="tips-track" id="tipsTrack">
+            <div class="tip-card">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Switch to LED Bulbs</h4>
+                <p>LED bulbs use 75% less energy than incandescent lighting</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-shower"></i>
+                <h4>Shorter Showers</h4>
+                <p>A 5-minute shower saves up to 10 gallons of water</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-laptop"></i>
+                <h4>Unplug Devices</h4>
+                <p>Phantom power can account for 10% of your electricity bill</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-leaf"></i>
+                <h4>Eat More Plants</h4>
+                <p>Plant-based meals have 50% less carbon footprint</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-shopping-bag"></i>
+                <h4>Buy Secondhand</h4>
+                <p>Thrift shopping reduces textile waste and saves resources</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-bicycle"></i>
+                <h4>Bike to Class</h4>
+                <p>Cycling produces zero emissions and keeps you healthy</p>
+            </div>
+            <!-- Duplicate for continuous scroll -->
+            <div class="tip-card">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Switch to LED Bulbs</h4>
+                <p>LED bulbs use 75% less energy than incandescent lighting</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-shower"></i>
+                <h4>Shorter Showers</h4>
+                <p>A 5-minute shower saves up to 10 gallons of water</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-laptop"></i>
+                <h4>Unplug Devices</h4>
+                <p>Phantom power can account for 10% of your electricity bill</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-leaf"></i>
+                <h4>Eat More Plants</h4>
+                <p>Plant-based meals have 50% less carbon footprint</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-shopping-bag"></i>
+                <h4>Buy Secondhand</h4>
+                <p>Thrift shopping reduces textile waste and saves resources</p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-bicycle"></i>
+                <h4>Bike to Class</h4>
+                <p>Cycling produces zero emissions and keeps you healthy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>EcoVerse</span>
+                </div>
+                <p>Empowering college students to make sustainable choices and create lasting environmental impact together.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#calculator">Calculator</a></li>
+                    <li><a href="#challenges">Challenges</a></li>
+                    <li><a href="#leaderboard">Leaderboard</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Guides</a></li>
+                    <li><a href="#">Videos</a></li>
+                    <li><a href="#">Podcasts</a></li>
+                    <li><a href="#">Research</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 EcoVerse. Made with 💚 for a greener planet.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">🌿</div>
+            <div class="chatbot-info">
+                <h4>EcoBot</h4>
+                <span>Your AI Eco-Assistant</span>
+            </div>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">
+                Hey there! 👋 I'm EcoBot, your friendly environmental assistant. Ask me anything about sustainability, recycling, or how to reduce your carbon footprint!
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything..." onkeypress="handleChatKeyPress(event)">
+            <button onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Achievement Popup -->
+    <div class="achievement-popup" id="achievementPopup">
+        <div class="achievement-icon">🏆</div>
+        <h3>Achievement Unlocked!</h3>
+        <p id="achievementText">You've completed your first challenge!</p>
+        <div class="points-earned">+<span id="achievementPoints">50</span> Points</div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>Challenge Started!</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+                Your challenge has begun. Complete the required tasks to earn points and badges!
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">
+                    <i class="fas fa-thumbs-up"></i>
+                    Got it!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let ecoPoints = parseInt(localStorage.getItem('ecoPoints')) || 0;
+        let pledgesCount = parseInt(localStorage.getItem('pledgesCount')) || 0;
+        let completedChallenges = JSON.parse(localStorage.getItem('completedChallenges')) || [];
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Loading Screen
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 2000);
+
+            // Initialize points display
+            updatePointsDisplay();
+
+            // Create floating leaves
+            createFloatingLeaves();
+
+            // Initialize scroll animations
+            initScrollAnimations();
+
+            // Initialize navbar scroll effect
+            initNavbarScroll();
+
+            // Animate stats
+            animateStats();
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.body.setAttribute('data-theme', savedTheme);
+        });
+
+        // Create Floating Leaves Background
+        function createFloatingLeaves() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            const leaves = ['🍃', '🌿', '🌱', '☘️', '🍂'];
+            
+            for (let i = 0; i < 20; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'floating-leaf';
+                leaf.innerHTML = leaves[Math.floor(Math.random() * leaves.length)];
+                leaf.style.left = Math.random() * 100 + '%';
+                leaf.style.animationDelay = Math.random() * 20 + 's';
+                leaf.style.animationDuration = (15 + Math.random() * 10) + 's';
+                bgAnimation.appendChild(leaf);
+            }
+        }
+
+        // Navbar Scroll Effect
+        function initNavbarScroll() {
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Animate Stats
+        function animateStats() {
+            const stats = [
+                { id: 'treesPlanted', target: 12458 },
+                { id: 'co2Saved', target: 45200, suffix: '' },
+                { id: 'activeUsers', target: 8932 }
+            ];
+
+            stats.forEach(stat => {
+                animateNumber(stat.id, stat.target);
+            });
+        }
+
+        function animateNumber(id, target) {
+            const element = document.getElementById(id);
+            const duration = 2000;
+            const steps = 60;
+            const increment = target / steps;
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                
+                if (target >= 1000) {
+                    element.textContent = (current / 1000).toFixed(1) + 'K';
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, duration / steps);
+        }
+
+        // Theme Toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            showToast('info', `Switched to ${newTheme} mode`);
+        });
+
+        // Carbon Calculator
+        const sliders = {
+            commuteDistance: 'commuteValue',
+            electricity: 'electricityValue',
+            flights: 'flightsValue'
+        };
+
+        Object.keys(sliders).forEach(sliderId => {
+            const slider = document.getElementById(sliderId);
+            const valueId = sliders[sliderId];
+            
+            slider.addEventListener('input', function() {
+                document.getElementById(valueId).textContent = this.value;
+            });
+        });
+
+        function calculateCarbon() {
+            const commute = parseFloat(document.getElementById('commuteDistance').value);
+            const transport = document.getElementById('transportMode').value;
+            const electricity = parseFloat(document.getElementById('electricity').value);
+            const diet = document.getElementById('dietType').value;
+            const flights = parseFloat(document.getElementById('flights').value);
+
+            // Carbon calculation factors
+            const transportFactors = {
+                car: 0.21,
+                electric: 0.05,
+                bus: 0.089,
+                train: 0.041,
+                bike: 0,
+                walk: 0
+            };
+
+            const dietFactors = {
+                meat: 2.5,
+                lowmeat: 1.9,
+                vegetarian: 1.4,
+                vegan: 1.0
+            };
+
+            // Calculate yearly emissions
+            let carbonFootprint = 0;
+            
+            // Transport (kg CO2 per day * 365 / 1000 = tonnes per year)
+            carbonFootprint += (commute * transportFactors[transport] * 365) / 1000;
+            
+            // Electricity (kg CO2 per kWh * 12 months / 1000 = tonnes per year)
+            carbonFootprint += (electricity * 0.5 * 12) / 1000;
+            
+            // Diet (tonnes CO2 per year)
+            carbonFootprint += dietFactors[diet];
+            
+            // Flights (average 0.255 tonnes CO2 per hour, 3 hours average)
+            carbonFootprint += flights * 0.765;
+
+            // Update display
+            document.getElementById('carbonResult').textContent = carbonFootprint.toFixed(1);
+            
+            // Trees needed (1 tree absorbs ~22kg CO2 per year)
+            const trees = Math.ceil((carbonFootprint * 1000) / 22);
+            document.getElementById('treesNeeded').textContent = trees;
+            
+            // Earths needed (average sustainable footprint is ~2 tonnes)
+            const earths = (carbonFootprint / 2).toFixed(1);
+            document.getElementById('earthsNeeded').textContent = earths;
+            
+            // Ranking
+            let ranking = 'Poor';
+            if (carbonFootprint < 4) ranking = 'Excellent';
+            else if (carbonFootprint < 6) ranking = 'Good';
+            else if (carbonFootprint < 8) ranking = 'Average';
+            document.getElementById('ranking').textContent = ranking;
+
+            // Update gauge
+            const gaugePercentage = Math.min((carbonFootprint / 15) * 270, 270);
+            document.getElementById('gaugeCircle').style.background = `conic-gradient(
+                var(--primary) 0deg,
+                var(--secondary) ${gaugePercentage * 0.33}deg,
+                var(--warning) ${gaugePercentage * 0.66}deg,
+                var(--danger) ${gaugePercentage}deg,
+                var(--dark-light) ${gaugePercentage}deg
+            )`;
+
+            // Award points for calculating
+            addPoints(10);
+            showToast('success', 'Carbon footprint calculated! +10 points');
+        }
+
+        // Challenge Functions
+        function startChallenge(challengeId) {
+            if (completedChallenges.includes(challengeId)) {
+                showToast('info', 'You have already completed this challenge!');
+                return;
+            }
+
+            document.getElementById('modalOverlay').classList.add('active');
+            
+            // Simulate challenge start
+            setTimeout(() => {
+                showToast('success', 'Challenge started! Good luck! 🌱');
+            }, 500);
+        }
+
+        function completeChallenge(challengeId, points) {
+            if (!completedChallenges.includes(challengeId)) {
+                completedChallenges.push(challengeId);
+                localStorage.setItem('completedChallenges', JSON.stringify(completedChallenges));
+                addPoints(points);
+                showAchievement('Challenge completed!', points);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        // Leaderboard
+        function switchLeaderboard(period) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            showToast('info', `Showing ${period} leaderboard`);
+        }
+
+        // Pledges
+        function togglePledge(card) {
+            card.classList.toggle('selected');
+            
+            if (card.classList.contains('selected')) {
+                pledgesCount++;
+                addPoints(5);
+                showToast('success', 'Pledge added! +5 points 🌱');
+            } else {
+                pledgesCount--;
+                ecoPoints = Math.max(0, ecoPoints - 5);
+                updatePointsDisplay();
+                showToast('info', 'Pledge removed');
+            }
+            
+            localStorage.setItem('pledgesCount', pledgesCount);
+        }
+
+        // Points System
+        function addPoints(points) {
+            ecoPoints += points;
+            localStorage.setItem('ecoPoints', ecoPoints);
+            updatePointsDisplay();
+        }
+
+        function updatePointsDisplay() {
+            document.getElementById('pointsValue').textContent = ecoPoints.toLocaleString();
+        }
+
+        // Achievement Popup
+        function showAchievement(text, points) {
+            const popup = document.getElementById('achievementPopup');
+            document.getElementById('achievementText').textContent = text;
+            document.getElementById('achievementPoints').textContent = points;
+            popup.classList.add('active');
+            
+            setTimeout(() => {
+                popup.classList.remove('active');
+            }, 3000);
+        }
+
+        // Toast Notifications
+        function showToast(type, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: 'check-circle',
+                info: 'info-circle',
+                warning: 'exclamation-triangle'
+            };
+            
+            toast.innerHTML = `
+                <i class="fas fa-${icons[type]}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Chatbot
+        function toggleChatbot() {
+            const container = document.getElementById('chatbotContainer');
+            container.classList.toggle('active');
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatbotMessages');
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = message;
+            messagesContainer.appendChild(userMsg);
+            
+            input.value = '';
+            
+            // Simulate bot response
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message bot';
+                botMsg.textContent = getBotResponse(message);
+                messagesContainer.appendChild(botMsg);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function getBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            const responses = {
+                'recycle': 'Great question about recycling! ♻️ Remember to rinse containers, separate paper from plastic, and check your local recycling guidelines. Did you know recycling one aluminum can saves enough energy to run a TV for 3 hours?',
+                'carbon': 'Your carbon footprint is the total greenhouse gases you produce. Key ways to reduce it: use public transport, eat less meat, reduce energy use, and fly less. Try our calculator above! 🌍',
+                'plastic': 'Reducing plastic is crucial! 🚫 Start with: reusable bags, water bottles, and containers. Avoid single-use plastics and look for plastic-free alternatives. Every piece of plastic ever made still exists!',
+                'tree': 'Trees are amazing! 🌳 One tree absorbs about 22kg of CO2 per year. Consider joining our tree-planting events or starting a campus garden. Trees also provide habitat, prevent erosion, and cool our environment.',
+                'energy': 'Save energy with these tips: 💡 Switch to LED bulbs, unplug devices when not in use, use natural light, and adjust your thermostat. Even small changes add up to big savings!',
+                'water': 'Conserve water with these steps: 💧 Take shorter showers, fix leaky faucets, turn off tap while brushing, and collect rainwater for plants. Agriculture uses 70% of freshwater, so eating local helps too!',
+                'food': 'Sustainable eating tips: 🥗 Choose local and seasonal produce, reduce meat consumption, avoid food waste, and compost scraps. Plant-based meals have 50% less carbon footprint!',
+                'event': 'Check out our 2026 events! 🎉 We have World Wetlands Day (Feb 2), World Water Day Summit (Mar 22), Earth Day Festival (Apr 22), World Environment Day (Jun 5), and more! Head to the Events section to register.',
+                'help': 'I can help you with: recycling tips, carbon footprint info, plastic reduction, tree planting, energy saving, water conservation, sustainable food choices, and eco-challenges! What interests you? 🌱',
+                'default': 'That\'s a great topic! 🌿 I\'m here to help with all things environmental. Try asking about recycling, carbon footprint, plastic reduction, energy saving, or water conservation. Together we can make a difference!'
+            };
+            
+            for (const [key, response] of Object.entries(responses)) {
+                if (lowerMessage.includes(key)) {
+                    return response;
+                }
+            }
+            
+            return responses.default;
+        }
+
+        // Mobile Menu
+        document.getElementById('mobileMenu').addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'var(--dark)';
+            navLinks.style.padding = '1rem';
+            navLinks.style.borderRadius = '0 0 20px 20px';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close modal on overlay click
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Daily Eco Tip
+        function showDailyTip() {
+            const tips = [
+                'Try a meatless meal today! 🥗',
+                'Unplug your charger when not in use! 🔌',
+                'Take the stairs instead of the elevator! 🪜',
+                'Bring a reusable cup to the cafe! ☕',
+                'Print double-sided to save paper! 📄'
+            ];
+            
+            const randomTip = tips[Math.floor(Math.random() * tips.length)];
+            setTimeout(() => {
+                showToast('info', `Daily Eco Tip: ${randomTip}`);
+            }, 3000);
+        }
+
+        showDailyTip();
+    </script>
+</body>
+</html>
